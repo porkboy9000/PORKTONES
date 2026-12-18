@@ -1,0 +1,53 @@
+PORKTONES   /   1.0
+Windows desktop edition for this workstation
+
+OPEN
+Double-click PORKTONES.exe in PORKTONES. Click Desktop shortcut to add
+a launcher on your Windows desktop. No chat, terminal or running REAPER instance
+is required to start the app. Keep the executable in its folder.
+
+CAPTURE
+1. In REAPER, choose one ToneHub sound per track. Enable the STL ToneHub VST3
+   insert and save the project. Prefer static tones without reverb or modulation.
+2. Open the saved .rpp in PORKTONES or click Rescan. The default is AI test tone.
+   Check each desired row. The app reads the saved VST3 states and renders
+   each independently. It ignores the rest of the chain, routing and automation.
+3. Start with 30,000 updates and seed 19. Click Train selected. Jobs run in
+   sequence. A render may take a minute. Stop takes effect after the current
+   render or training block. Allow roughly 200 MB free per active job.
+4. Click Run files. In each preset folder, play AB.wav (12 s ToneHub, 0.5 s
+   pause, 12 s NAM). Check run.json for test metrics. Listen for note attack,
+   sustain, quiet notes and hiss. Failed runs have diagnostics in training.log
+   and in the corresponding renderer folder.
+5. Passing models are copied to NAM-Library/Current under new filenames.
+   Existing models are never replaced. In NAM's model browser, open the .nam.
+   For an A/B test, bypass ToneHub, use Raw, 0 dB input and output, and
+   disable calibration, gate, tone stack and external IR for a full cab capture.
+
+REFINE
+Select one saved preset. Use Load checkpoint to select a trusted best.pt from
+a previous PORKTONES run for the same tone, or a compatible model1.pt through
+model5.pt from an earlier compatible training run. Try 5,000 extra updates.
+This loads weights and starts a new optimizer at a lower learning rate.
+Clear checkpoint for a fresh model. Never load checkpoints from unknown sources.
+Compare the new and prior run.json results on the same stimulus, then listen.
+The app records completed runs in NAM-Library/NAM-Retraining-Log.md. Its
+entries are local. ChatGPT Library backups do not update automatically.
+
+TEST METHOD
+The app uses the fixed 114-second guitar DI from the six project recordings
+for every preset. It does not use media from the selected project. Validation
+uses seconds 88 to 90. The separate test uses seconds 101 to 113. Scores are
+waveform measurements, not a listening assessment. The automatic library
+filters require ESR below 0.25, silence peak below 0.001, level difference
+under 3 dB and absolute output below 1.0. Review-only models stay in Run files.
+A passing score cannot confirm the preset in a licensed plug-in rendered as
+intended. Compare the A/B source with the actual REAPER sound.
+
+MAINTENANCE
+Studio.cs is the Windows interface. Close PORKTONES and run Build.cmd after edits.
+engine.py contains project scanning, training, export, validation and logging.
+Python edits take effect on the next job. ToneProbe.exe is the local JUCE VST3
+host. Its source is ToneProbe.cpp. Build instructions are in BUILD.md.
+Keep stim.wav with the app. It contains your DI audio. Keep the backup private.
+Keep existing library links in place. See BUILD.md for setup.
