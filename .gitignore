@@ -27,3 +27,8 @@ check.txt
 startup-error.txt
 run.json
 .env*
+
+# Local benchmark and training block outputs
+/TrainingBlocks/
+/local-benchmark/
+/PORKTONES-block.xml
